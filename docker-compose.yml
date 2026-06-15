@@ -1,0 +1,54 @@
+# Full local/VPS stack: PostgreSQL + Flask API + nginx-served SPA.
+# Usage:
+#   cp backend/.env.example backend/.env   (fill in secrets)
+#   docker compose up --build
+# Frontend -> http://localhost:8080   API -> http://localhost:8080/api
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voski
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voski_dev_password}
+      POSTGRES_DB: voski
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voski"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      FLASK_CONFIG: production
+      DATABASE_URL: postgresql+psycopg2://voski:${POSTGRES_PASSWORD:-voski_dev_password}@db:5432/voski
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+      - results:/app/results
+    expose:
+      - "5000"
+
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ""   # same-origin; nginx proxies /api to the backend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  uploads:
+  results:

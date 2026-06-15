@@ -1,0 +1,12 @@
+# Railway / Nixpacks build hints for the backend
+[variables]
+FLASK_APP = "wsgi:app"
+
+[phases.setup]
+nixPkgs = ["python312", "gcc", "postgresql"]
+
+[phases.install]
+cmds = ["pip install -r requirements.txt"]
+
+[start]
+cmd = "flask db upgrade && gunicorn -c gunicorn.conf.py wsgi:app"

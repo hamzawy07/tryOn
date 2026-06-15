@@ -1,0 +1,2 @@
+web: FLASK_APP=wsgi:app flask db upgrade && gunicorn -c gunicorn.conf.py wsgi:app
+release: FLASK_APP=wsgi:app flask db upgrade

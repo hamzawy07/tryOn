@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tasklist)",
+      "Bash(netstat -ano)",
+      "Bash(python -c ' *)",
+      "Bash(time curl -s -m 180 -X POST http://localhost:5000/api/tryon -F \"person_image=@public/product1.jpg\" -F \"cloth_image=@public/product2.jpg\" -F \"category=upper_body\")",
+      "Bash(curl -sv -m 10 http://127.0.0.1:5000/api/health)",
+      "Bash(cd \"/c/Users/PC/OneDrive/Desktop/New folder \\(12\\)/backend\" && cat Procfile manage.py app.py 2>/dev/null | head -60)",
+      "Bash(./venv/Scripts/python.exe -c \"import flask_sqlalchemy\")",
+      "Bash(./venv/Scripts/python.exe app.py)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

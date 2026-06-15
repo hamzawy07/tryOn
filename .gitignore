@@ -1,0 +1,38 @@
+# ---- Node / frontend ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.npm_cache/
+node-v*/
+
+# ---- Env & secrets ----
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# ---- Python / backend ----
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.db
+*.sqlite3
+backend/voski.db
+backend/uploads/*
+backend/results/*
+!backend/uploads/.gitkeep
+!backend/results/.gitkeep
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Misc ----
+_original_backup/
+*.log

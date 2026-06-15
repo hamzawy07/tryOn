@@ -1,0 +1,31 @@
+# ---- Core web framework ----
+Flask==3.0.3
+Werkzeug==3.0.3
+gunicorn==22.0.0
+
+# ---- Database / ORM / migrations ----
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.31
+Flask-Migrate==4.0.7
+alembic==1.13.2
+psycopg2-binary==2.9.9         # PostgreSQL driver (production)
+
+# ---- Auth & security ----
+PyJWT==2.8.0
+Flask-Cors==4.0.1
+flask-limiter==3.7.0          # rate limiting
+bleach==6.1.0                 # input sanitisation
+
+# ---- Validation ----
+marshmallow==3.21.3
+email-validator==2.2.0
+
+# ---- AI inference (FASHN virtual try-on API) ----
+requests==2.32.3
+Pillow>=12.0.0                # image validation / re-encoding
+
+# ---- Payments ----
+stripe==10.5.0
+
+# ---- Config ----
+python-dotenv==1.0.1

@@ -1,0 +1,26 @@
+# Build context for the frontend image (root Dockerfile). The SPA build only needs
+# src/, public/, index.html and the build configs — keep everything else out so the
+# image is small and never bakes in secrets or the backend's local venv.
+node_modules
+dist
+dist-ssr
+
+# Backend is a separate image (backend/Dockerfile) — not needed to build the SPA.
+backend
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+
+# VCS / editor / OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs & misc
+*.log
+_original_backup
